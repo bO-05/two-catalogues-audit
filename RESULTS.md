@@ -124,9 +124,39 @@ Default fixed depths (`10.0`, `33.0`, `35.0`, `58.0` km) occur frequently in **a
 
 ---
 
-## 3. SKY Audit (Verification Only)
+## 3. SKY Audit — Verification Only (`sky/sky_audit.md`, `results/sky_verification_results.json`, 2026-12-04)
 
-*Pending execution.*
+*All sky signals are candidates only. Killed candidates remain killed.*
+
+### 3.1 Funnel Reconciliation & Blind Known-Planet Period Check (`sky/data/centroid_clean_candidates.csv` + live NEA TAP)
+
+- **Exact reconciliation:** **57** rows, **57** unique TIC IDs, **57/57** `CENTROID-CLEAN`, **0 unreconciled rows**:
+  - `40` `NOT IN ARCHIVE` + `12` `KNOWN PLANET (confirmed)` + `2` `TOI planet candidate` (PC) + `1` `TOI active planet candidate` (APC) + `2` `TOI false positive` (FP) = **57**.
+- **Independent live NASA Exoplanet Archive TAP verification (2026-12-04, `results/sky_funnel_17_catalogued_period_check.csv`):**
+  - All **12/12 confirmed known planets** match `pscomppars` periods within **`0.0005%`–`0.0707%`** (WASP-126 b `0.0005%` to TOI-159 b `0.0707%`), well inside `0.12%`.
+  - All **17/17 catalogued periodic survivors** match `pscomppars`/`toi` periods within **`0.0005%`–`0.1159%`** (largest: TOI 322.01 at `0.1159%`).
+  - Deliberate 8-planet control (`sky/data/control_known_planets.csv`): **8/8 PASS**, recomputed errors `0.0139%`–`0.0824%` (exact match, `0.0%` arithmetic discrepancy).
+- **Upstream scan-count timing note:** Four cumulative scan totals appear across package documents (`1,341,692`, `1,360,507`, `1,401,329`, `1,421,778`) reflecting different processing checkpoints; none affect the 57-survivor funnel.
+
+### 3.2 Kill-Gate Verification (`dec4-killgate-results.md`)
+
+- **Hero candidate TIC 356584675 (KILLED — justified):**
+  - **Verified arithmetic:** Bg-subtracted 3×3 depths (`6,838±144`, `7,206±157`, `7,248±162` ppm) → weighted mean **`7,078.76 ± 88.77 ppm`** (`7,079 ± 89`), sector deviations **`−1.672σ / +0.810σ / +1.045σ`**, pairwise s39–s65 **`1.892σ`** (raw SAP pairwise **`4.763σ`**; PDCSAP weighted mean **`7,053.77 ± 88.53 ppm`**).
+  - **Verified from package CSV & live NEA TAP:** Gaia DR4 host clean (`RUWE = 0.9538`, no NSS, no vari, `R* = 1.775 R☉`, `M* = 1.1935 M☉`, `Teff = 6271.9 K`, `logg = 4.0134`, parallax S/N `570.4`). Fresh 2026-12-04 NEA TAP query confirms **0 hits** in `ps` and `toi` (positive controls PASS: WASP-97 b 8 rows, TOI 159.01 1 row).
+  - **Verified independent physics (Seager & Mallén-Ornelas 2003):** Keplerian `a/R* = 4.773` (expected `b=0` duration **`4.60 h`**, or `3.70 h` at `P/2`) vs observed `T14 = 1.70 h`, `T23 = 0.60 h`, `k = 0.090` → **`b = 0.881`**, `(a/R*)_transit = 7.595`, implying stellar density **`4.03×`** the Gaia DR4 host (**`19.39×`** at `b = 0`), independently corroborating TRICERATOPS's `SEBx2P` false-positive kill (`FPP ≥ 0.918` in `42/42` runs).
+- **Reserve candidate TIC 394340319 (KILLED — justified):**
+  - **Verified arithmetic & DR4:** 4-sector PDCSAP weighted mean **`6,785.01 ± 59.34 ppm`** (`+2.81 / −1.80 / +0.46 / −1.16σ`), implied `Rp = 2.020 Rjup` at DR4 `R* = 2.5203 R☉`, expected `b=0` duration **`6.66 h`** vs observed `2.208 h` (`3×` mismatch), Gaia DR4 `nss_two_body_orbit = YES` and `RUWE` masked, 0 hits in live NEA TAP.
+- **Explicitly not verifiable from package:**
+  - Raw FITS/TESScut light-curve extractions and per-sector depth fits (`step2*.json`, `reserve_steps12.json` absent from package).
+  - Multi-sector bootstrap difference-image centroids (`step3_results.json` absent; single-sector discovery centroids verified in CSV).
+  - TRICERATOPS `.pkl` Monte Carlo outputs (`42/42` hero and `20/20` reserve runs absent from package; corroborated physically above).
+  - Reserve NSS orbital elements (`P ≈ 461.5 d, e ≈ 0.19` not present in CSV, which stores only `YES`).
+  - `vespa` FPP: **NOT DONE** (build/dependency failure disclosed in package).
+
+### 3.3 Gaia DR4 Cross-Match Audit (`sky/data/gaia_dr4_crossmatch.csv` vs `docs/GAIA_DR4.md`)
+
+- **Exact match across all headline counts:** **79/79** matched (`40` periodic + `39` single; median sep `0.32"`, max `4.09"`; the 40 `periodic` TICs match the 40 `NOT IN ARCHIVE` rows in `centroid_clean_candidates.csv` identically); **78/79** with GSP-Phot radius/Teff/mass (missing `TIC 341295670`); **8/79** with `RUWE > 1.4` *(minor rounding note: `TIC 363933313` is `3.0246` → `3.02`, printed as `3.03` in `docs/GAIA_DR4.md`)*; **28/79** with masked RUWE; **35/79** with `nss_two_body_orbit = YES`; **18/79** with `vari_best_class = ECL` (15 periodic, 3 single; **12** also NSS; other classes: 5 SOLARLIKE, 3 LPV, 1 SPB, 1 CP); **0/79** in `gaia_dr4_exoplanet_candidate`.
+- **Figure generated:** `results/sky_verification_summary.png` / `.svg`.
 
 ---
 

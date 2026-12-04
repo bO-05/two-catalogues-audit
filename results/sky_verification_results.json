@@ -1,0 +1,184 @@
+{
+  "audit_date_utc": "2026-12-04",
+  "task1_funnel": {
+    "n_rows": 57,
+    "n_unique_tic": 57,
+    "status_counts": {
+      "NOT IN ARCHIVE": 40,
+      "KNOWN PLANET (confirmed)": 12,
+      "TOI planet candidate": 2,
+      "TOI false positive": 2,
+      "TOI active planet candidate": 1
+    },
+    "disposition_counts": {
+      "CENTROID-CLEAN": 57
+    },
+    "funnel_reconciles_exact": true,
+    "known12_matched_in_nea": 12,
+    "known12_all_within_0_12_pct": true,
+    "known12_period_err_min_pct": 0.0005,
+    "known12_period_err_max_pct": 0.0707,
+    "all17_all_within_0_12_pct": true,
+    "all17_period_err_max_pct": 0.1159,
+    "control8_n_pass": 8,
+    "control8_err_min_pct": 0.0139,
+    "control8_err_max_pct": 0.0824,
+    "control8_arithmetic_max_diff": 0.0,
+    "unreconciled_rows": 0
+  },
+  "task2_kills": {
+    "hero_TIC_356584675": {
+      "bg_sap_weighted_mean_ppm": 7078.76,
+      "bg_sap_weighted_err_ppm": 88.77,
+      "bg_sap_sector_z": [
+        -1.672,
+        0.81,
+        1.045
+      ],
+      "bg_sap_chi2_dof2": 4.544,
+      "bg_sap_s39_s65_pairwise_sigma": 1.892,
+      "raw_sap_s39_s65_pairwise_sigma": 4.763,
+      "pdcsap_weighted_mean_ppm": 7053.77,
+      "pdcsap_weighted_err_ppm": 88.53,
+      "pdcsap_sector_z": [
+        -1.891,
+        0.96,
+        1.533
+      ],
+      "csv_discovery_centroid_px": 0.324,
+      "csv_discovery_centroid_sigma": 1.41,
+      "gaia_dr4_source_id": "5200308816742436992",
+      "gaia_dr4_ruwe": 0.9538,
+      "gaia_dr4_nss": "",
+      "gaia_dr4_vari": "",
+      "gaia_dr4_radius_rsun": 1.775,
+      "gaia_dr4_mass_msun": 1.1935,
+      "gaia_dr4_teff_k": 6271.94,
+      "gaia_dr4_logg": 4.0134,
+      "gaia_dr4_parallax_snr": 570.4,
+      "physics_kepler_a_over_r": 4.773,
+      "physics_seager_b": 0.881,
+      "physics_seager_a_over_r": 7.595,
+      "physics_density_ratio_fitted_b": 4.03,
+      "physics_density_ratio_b0": 19.39,
+      "physics_expected_b0_duration_h": 4.6,
+      "physics_expected_halfP_b0_duration_h": 3.7,
+      "nea_ps_hits_live": 0,
+      "nea_toi_hits_live": 0
+    },
+    "reserve_TIC_394340319": {
+      "pdcsap_weighted_mean_ppm": 6785.01,
+      "pdcsap_weighted_err_ppm": 59.34,
+      "pdcsap_sector_z": [
+        2.808,
+        -1.796,
+        0.455,
+        -1.159
+      ],
+      "pdcsap_chi2_dof3": 12.661,
+      "implied_rp_rjup_if_planet_dr4": 2.02,
+      "physics_kepler_a_over_r": 3.825,
+      "physics_expected_b0_duration_h": 6.66,
+      "csv_discovery_centroid_px": 0.103,
+      "csv_discovery_centroid_sigma": 1.41,
+      "gaia_dr4_ruwe_masked": true,
+      "gaia_dr4_nss": "YES",
+      "gaia_dr4_radius_rsun": 2.5203,
+      "gaia_dr4_mass_msun": 1.3031,
+      "gaia_dr4_teff_k": 6088.72,
+      "gaia_dr4_logg": 3.7466,
+      "nea_ps_hits_live": 0,
+      "nea_toi_hits_live": 0
+    },
+    "nea_positive_controls": {
+      "ps_control_TIC_230982885_rows": 8,
+      "toi_control_TIC_394657039_rows": 1
+    }
+  },
+  "task3_gaia_dr4": {
+    "n_rows": 79,
+    "n_unique_tic": 79,
+    "kind_counts": {
+      "periodic": 40,
+      "single": 39
+    },
+    "n_matched_dr4_source_id": 79,
+    "sep_median_arcsec": 0.32,
+    "sep_max_arcsec": 4.09,
+    "n_with_gspphot_radius": 78,
+    "n_with_gspphot_teff": 78,
+    "n_with_gspphot_mass": 78,
+    "missing_gspphot_tics": [
+      341295670
+    ],
+    "n_ruwe_gt_1_4": 8,
+    "ruwe_gt_1_4_table": [
+      {
+        "tic": 304071827,
+        "ruwe": 11.685514,
+        "kind": "periodic"
+      },
+      {
+        "tic": 456609929,
+        "ruwe": 8.180924,
+        "kind": "periodic"
+      },
+      {
+        "tic": 235013992,
+        "ruwe": 3.9750981,
+        "kind": "single"
+      },
+      {
+        "tic": 363933313,
+        "ruwe": 3.0245857,
+        "kind": "periodic"
+      },
+      {
+        "tic": 375879953,
+        "ruwe": 2.4643238,
+        "kind": "single"
+      },
+      {
+        "tic": 407584737,
+        "ruwe": 2.2516048,
+        "kind": "periodic"
+      },
+      {
+        "tic": 374860590,
+        "ruwe": 1.8872287,
+        "kind": "periodic"
+      },
+      {
+        "tic": 266851670,
+        "ruwe": 1.4189384,
+        "kind": "single"
+      }
+    ],
+    "n_ruwe_masked_missing": 28,
+    "n_nss_two_body_orbit": 35,
+    "n_vari_ecl": 18,
+    "vari_ecl_by_kind": {
+      "periodic": 15,
+      "single": 3
+    },
+    "n_ecl_and_nss": 12,
+    "vari_class_counts": {
+      "nan": 51,
+      "ECL": 18,
+      "SOLARLIKE": 5,
+      "LPV": 3,
+      "SPB": 1,
+      "CP": 1
+    },
+    "n_gaia_exoplanet_candidates": 0,
+    "negative_parallax_targets": [
+      {
+        "tic": 344800831,
+        "parallax_mas": -0.16398889442386458,
+        "parallax_snr": -0.5
+      }
+    ],
+    "periodic_40_matches_centroid_clean_uncatalogued_exact": true,
+    "summary_matches_GAIA_DR4_md_exact": true
+  }
+}
