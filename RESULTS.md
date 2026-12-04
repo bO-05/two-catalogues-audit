@@ -185,3 +185,63 @@ Both audits evaluate the same empirical principle across two domains: a catalogu
   - *BMKG 2024–2026 bulk catalogue download:* **Not done** (`repogempa.bmkg.go.id/eventcatalog` is gated by interactive email/institution/CSRF/image CAPTCHA; mitigated via pre-registered EMSC full-245 fallback plus direct official BMKG `DJA` origins from ISC FDSN QuakeML for 38 clean M≥5.5 events—including 26/27 = 96.3% of clean 2024 M≥5.5—and 21 clean M4.5–5.4 events, plus 19 BMKG-authored EMSC M4.5–5.4 rows).
   - *SKY raw light-curve/TPF extractions, 3-sector bootstrap centroids, TRICERATOPS `.pkl` runs, and reserve NSS orbital elements (`P=461.5 d, e=0.19`):* **Not verifiable from package** (summary reports and CSVs verified for arithmetic and physical consistency; raw `.pkl`/JSON/FITS files not bundled).
   - *SKY `vespa` FPP:* **Not done** (environment/build failure disclosed in package; no value estimated).
+
+---
+
+## 6. Deeper Dig — Screening the Remaining 37 Uncatalogued Periodic Survivors (2026-12-04)
+
+*Exclusions (previously dispositioned, not re-run): `TIC 356584675` (KILLED 2026-12-04, TRICERATOPS FPP ≥ 0.918 in 42/42 runs), `TIC 394340319` (KILLED 2026-12-04, FPP = 1.0000 in 20/20 runs), `TIC 320913313` (DEMOTED 2026-12-03, grazing V-shaped 10,855 ppm likely EB). All signals below are **candidates** only; pack depths are biased low by pipeline detrending.*
+
+### 6.1 Step 1 — Full 37-Target Physics Density-Ratio Screen & Gaia DR4 Ranking (`sky-deeper-dig/step1_ranked_37_targets.csv`)
+
+- **Method:** Seager & Mallén-Ornelas (2003) circular-orbit `b = 0` transit-implied density `rho_implied(b=0)` vs Gaia DR4 catalogue density `rho_cat(M*, R*)`, reporting `rho_ratio = rho_implied / rho_cat`. Gaia suspect flags: `RUWE > 1.4`, `NSS = YES`, `vari = ECL`.
+- **Ranking rule:** Flag-free first, then density ratio closest to 1 in multiplicative factor (`|log10(rho_ratio)|` ascending; linear-distance rank also recorded in CSV), then SNR descending.
+- **Headline:** **30 / 37** candidates are Gaia DR4 suspects (`RUWE > 1.4`, `NSS`, or `ECL`); only **7 / 37** are flag-free. Five of the 7 flag-free hosts have masked DR4 RUWE (2-parameter astrometric solutions, not a clean bill of health), and Rank 4 (`TIC 344800831`, `Tmag = 10.73`) matched a faint `G = 19.15` negative-parallax (`−0.164 mas`) background source 1.5″ away. **Top 3 advancing to Step 2 (TRICERATOPS):** `TIC 438467637` (rank 1, ratio `2.72×`, SNR 85.5), `TIC 279569707` (rank 2, ratio `3.35×`, SNR 59.0), and `TIC 309658221` (rank 3, ratio `11.54×`, SNR 65.4).
+
+| Rank | TIC ID | Sec | P (d) | Dur (h) | Exp b=0 Dur (h) | Pack Depth (ppm, biased low) | SNR | DR4 R* (R☉) | DR4 M* (M☉) | DR4 RUWE | ρ_imp / ρ_cat (b=0) | Gaia Flags | Notes |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 1 | 438467637 | 9 | 1.161318 | 2.160 | 3.04 | 8764.4 | 85.5 | 1.930 | 2.456 | masked | **2.719** | NONE | RUWE_masked |
+| 2 | 279569707 | 2 | 1.993539 | 3.168 | 4.78 | 8417.6 | 59.0 | 2.337 | 1.902 | masked | **3.350** | NONE | RUWE_masked |
+| 3 | 309658221 | 1 | 3.795563 | 4.320 | 9.92 | 9061.5 | 65.4 | 3.949 | 1.996 | masked | **11.538** | NONE | RUWE_masked |
+| 4 | 344800831 | 12 | 1.788655 | 3.168 | 1.25 | 5841.9 | 38.4 | 0.531 | 1.033 | 1.04 | **0.062** | NONE | neg_plx(G=19.15) |
+| 5 | 465453262 | 10 | 1.320694 | 3.168 | 11.13 | 9207.8 | 43.2 | 5.303 | 2.123 | masked | **24.134** | NONE | RUWE_masked |
+| 6 | 307990280 | 9 | 2.314523 | 1.440 | 4.65 | 2752.4 | 19.5 | 2.023 | 1.374 | 0.98 | **32.664** | NONE |  |
+| 7 | 451027736 | 37 | 5.552966 | 2.208 | 7.46 | 1156.9 | 24.6 | 3.090 | 2.646 | masked | **38.100** | NONE | RUWE_masked |
+| 8 | 89329656 | 8 | 2.954639 | 3.168 | 3.18 | 2499.0 | 31.3 | 1.178 | 1.048 | 0.99 | **1.014** | ECL |  |
+| 9 | 301247295 | 12 | 4.259049 | 7.968 | 7.89 | 12027.8 | 76.1 | 2.630 | 1.328 | 1.25 | **0.971** | NSS;ECL |  |
+| 10 | 403019014 | 12 | 1.812276 | 3.168 | 3.14 | 2312.3 | 74.2 | 1.461 | 1.294 | masked | **0.970** | ECL | RUWE_masked |
+| 11 | 122418298 | 8 | 1.713962 | 3.168 | 3.24 | 5948.9 | 74.0 | 1.480 | 1.262 | 1.13 | **1.067** | NSS;ECL |  |
+| 12 | 384742846 | 12 | 3.179412 | 4.320 | 4.16 | 3583.8 | 54.2 | 1.544 | 1.178 | 1.10 | **0.892** | NSS;ECL |  |
+| 13 | 426569140 | 12 | 2.405851 | 3.168 | 3.34 | 3576.2 | 54.9 | 1.331 | 1.100 | 0.99 | **1.171** | NSS |  |
+| 14 | 278683641 | 1 | 2.120428 | 4.320 | 3.97 | 3606.7 | 37.9 | 1.688 | 1.199 | 0.99 | **0.779** | NSS | vari=SOLARLIKE |
+| 15 | 357911163 | 11 | 2.390540 | 3.168 | 3.59 | 12448.3 | 118.3 | 1.289 | 0.930 | 1.04 | **1.444** | NSS;ECL |  |
+| 16 | 424996219 | 12 | 3.247280 | 4.320 | 5.04 | 2154.2 | 55.0 | 2.139 | 1.742 | 1.02 | **1.575** | NSS;ECL |  |
+| 17 | 305839017 | 12 | 3.009559 | 4.320 | 3.64 | 13504.1 | 90.2 | 1.221 | 0.954 | 1.03 | **0.603** | NSS;ECL |  |
+| 18 | 256162644 | 12 | 2.706011 | 4.320 | 3.55 | 14947.4 | 106.7 | 1.250 | 1.010 | 0.96 | **0.560** | NSS;ECL |  |
+| 19 | 237332597 | 1 | 1.463719 | 2.208 | 2.82 | 2098.6 | 30.5 | 1.395 | 1.246 | 1.05 | **2.065** | NSS;ECL |  |
+| 20 | 119385625 | 13 | 3.279733 | 4.320 | 6.03 | 619.4 | 20.9 | 2.416 | 1.395 | 1.08 | **2.687** | NSS |  |
+| 21 | 371839073 | 13 | 1.898424 | 2.208 | 3.16 | 2710.7 | 31.9 | 1.361 | 1.083 | masked | **2.890** | NSS;ECL | RUWE_masked |
+| 22 | 456609929 | 13 | 2.283716 | 3.168 | 5.31 | 8028.8 | 62.0 | 2.220 | 1.357 | 8.18 | **4.560** | RUWE=8.18;ECL |  |
+| 23 | 363933313 | 12 | 4.686595 | 2.208 | 3.69 | 4336.6 | 25.2 | 1.148 | 1.030 | 3.02 | **4.639** | RUWE=3.02 |  |
+| 24 | 221682205 | 12 | 1.867850 | 2.160 | 3.91 | 869.9 | 20.9 | 2.077 | 1.898 | 1.01 | **5.776** | ECL |  |
+| 25 | 273026743 | 37 | 1.390830 | 2.208 | 4.28 | 1787.0 | 42.1 | 2.145 | 1.284 | 1.05 | **6.873** | NSS | vari=SOLARLIKE |
+| 26 | 394585218 | 1 | 1.981320 | 2.208 | 4.25 | 3887.0 | 35.1 | 1.820 | 1.164 | 1.00 | **6.911** | NSS;ECL |  |
+| 27 | 343757299 | 12 | 2.910585 | 2.208 | 5.23 | 965.6 | 18.5 | 2.710 | 2.726 | masked | **13.002** | NSS | RUWE_masked |
+| 28 | 201251813 | 1 | 1.409013 | 1.440 | 3.73 | 12432.9 | 64.8 | 1.663 | 1.087 | masked | **16.560** | NSS | RUWE_masked;vari=SOLARLIKE |
+| 29 | 343142458 | 100 | 3.018124 | 2.208 | 6.04 | 2182.5 | 87.0 | 3.077 | 2.829 | 1.00 | **19.901** | NSS |  |
+| 30 | 374860590 | 1 | 2.932139 | 1.440 | 4.21 | 4740.1 | 38.2 | 1.572 | 1.133 | 1.89 | **24.650** | RUWE=1.89 |  |
+| 31 | 407584737 | 1 | 5.649327 | 2.208 | 6.57 | 1690.6 | 37.1 | 1.977 | 1.050 | 2.25 | **26.118** | RUWE=2.25 |  |
+| 32 | 341229321 | 27 | 1.908477 | 2.208 | 7.17 | 1422.6 | 50.7 | 3.329 | 1.445 | masked | **30.621** | NSS | RUWE_masked |
+| 33 | 142148228 | 1 | 0.780585 | 0.960 | 3.32 | 3348.4 | 74.6 | 2.006 | 1.421 | masked | **35.941** | NSS | RUWE_masked |
+| 34 | 304071827 | 12 | 1.591423 | 0.960 | 3.69 | 2217.3 | 31.2 | 2.255 | 2.610 | 11.69 | **54.465** | RUWE=11.69 |  |
+| 35 | 364537633 | 98 | 3.582058 | 0.960 | 4.66 | 7747.5 | 77.0 | 1.455 | 0.851 | 0.92 | **113.060** | ECL |  |
+| 36 | 308991822 | 1 | 8.222370 | 0.960 | 4.96 | 2933.1 | 28.7 | 1.278 | 0.990 | 1.19 | **137.496** | NSS |  |
+| 37 | 150300654 | 11 | 5.451409 | 0.960 | 7.33 | 5988.3 | 37.0 | 2.318 | 1.307 | masked | **439.193** | NSS | RUWE_masked |
+
+### 6.2 Step 2 — TRICERATOPS Kill-Gate on Top 3 Candidates
+
+*In progress.*
+
+### 6.3 Step 3 — Odd/Even, 2×P Fold, Secondary Eclipse & Final Per-Target Verdicts
+
+*Pending Step 2.*

@@ -2,7 +2,7 @@
 
 - **Repository:** Public repository `https://github.com/bO-05/two-catalogues-audit`, branch `main` (object format: SHA-256).
 - **Last updated:** 2026-12-04 UTC.
-- **Current state:** **ALL AUDIT TASKS COMPLETED AND PUSHED** (EARTH Tasks 1–5, SKY Tasks 1–3, one-page Verdict in `RESULTS.md`, all tables and figures verified and committed).
+- **Current state:** Core EARTH & SKY audits complete. **Deeper Dig Step 1 (37-target physics screen & Gaia DR4 ranking) COMPLETED and PUSHED.** Proceeding to Step 2 (TRICERATOPS on top 3 ranked candidates).
 
 ## Headline Numbers (All Verified 2026-12-04)
 
@@ -56,7 +56,15 @@ python3 sky/verify_sky.py
 python3 sky/plot_sky.py
 ```
 
+## Deeper Dig — Remaining 37 Uncatalogued Periodic Survivors (2026-12-04)
+
+- **Step 1 (COMPLETED & PUSHED):** Screened all 37 targets (`sky-deeper-dig/step1_ranked_37_targets.csv`, excluding `TIC 356584675`, `394340319`, `320913313`).
+  - **30/37** are Gaia DR4 suspects (`RUWE > 1.4`, `NSS = YES`, or `ECL`); only **7/37** are flag-free (5 of those 7 have masked DR4 RUWE; Rank 4 `TIC 344800831` matched a faint `G = 19.15` negative-parallax background star).
+  - **Top 3 advancing to Step 2 (TRICERATOPS):**
+    1. `TIC 438467637` (sector 9, P = 1.161318 d, dur 2.160 h vs exp 3.04 h, `rho_ratio_b0 = 2.719`, SNR 85.5, DR4 `R* = 1.930 R☉`, `M* = 2.456 M☉`, `Teff = 12,830 K`, RUWE masked)
+    2. `TIC 279569707` (sector 2, P = 1.993539 d, dur 3.168 h vs exp 4.78 h, `rho_ratio_b0 = 3.350`, SNR 59.0, DR4 `R* = 2.338 R☉`, `M* = 1.902 M☉`, `Teff = 7,675 K`, RUWE masked)
+    3. `TIC 309658221` (sector 1, P = 3.795563 d, dur 4.320 h vs exp 9.92 h, `rho_ratio_b0 = 11.538`, SNR 65.4, DR4 `R* = 3.949 R☉`, `M* = 1.997 M☉`, `Teff = 6,744 K`, RUWE masked)
+
 ## Blockers / Next Steps
 
-- **No open blockers.** All pre-registered tasks, verifications, tables, figures, and the one-page Verdict are complete and pushed to `main`.
-- Optional future extension (outside this pre-registered scope): if BMKG opens an un-CAPTCHAed historical FDSN/REST archive (or once ISC completes 2025–2026 `DJA` bulletin ingestion), re-run `earth/fetch_catalogues.py` and `earth/run_earth_audit.py` to extend direct BMKG coverage from 38 to all 145 M ≥ 5.5 events.
+- **Exact next step:** Execute **Deeper Dig Step 2** (`sky-deeper-dig/step2_triceratops.py`): fetch TESS light curves for `TIC 438467637`, `TIC 279569707`, and `TIC 309658221`, re-measure depth/ephemeris (`QUALITY == 0`, 0.7 d SG flatten, no sigma-clip), run multi-run TRICERATOPS with Gaia DR4 stellar overrides (pass bar `FPP < 0.5` and `NFPP < 1e-3`), commit and push. Then run **Step 3** (odd/even, `2×P` fold, phase-0.5 secondary check, diagnostic plots, final verdicts).
