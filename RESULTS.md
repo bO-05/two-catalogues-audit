@@ -1,25 +1,108 @@
 # Results — Two-Catalogues Audit
 
-*Living scientific record. Every reported number carries its source and verification date.*
+*Living scientific record. Every reported number carries its source and verification date (2026-12-04).*
 
-## Status Summary (2026-12-04)
+---
 
-- **Repository initialized:** `two-catalogues-audit` (`main`).
-- **BMKG bulk-access probe completed (2026-12-04):**
-  - `https://repogempa.bmkg.go.id/eventcatalog` (BMKG Earthquake Repository) requires interactive form submission with email, institution, CSRF token, and image CAPTCHA (`reload-captcha`); programmatic bulk retrieval for 2024–2026 is not possible without bypassing CAPTCHA.
-  - `https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json` and `https://bmkg-content-inatews.storage.googleapis.com/live30event.xml` expose only the most recent 15–30 events.
-  - `https://www.bmkg.go.id/gempabumi/gempabumi-m5` and `gempabumi-realtime` cover only recent weeks/days (Nov–Dec 2026).
-  - `http://www.isc.ac.uk/fdsnws/event/1/query` (`includeallorigins=true`, QuakeML) distributes official BMKG (`DJA`) bulletins where ingested (2024 and parts of 2026), and individual BMKG event pages (`https://www.bmkg.go.id/gempabumi/<timestamp>`) are directly accessible for recent significant earthquakes.
-  - Per the pre-registered fallback protocol, EMSC (`https://www.seismicportal.eu/fdsnws/event/1/query`) will serve as the second agency for the full 245-event audit, supplemented by a direct BMKG audit (`DJA` bulletins via ISC + direct BMKG pages) covering a pre-registered 20-event subsample (and all available `DJA` matches) of the 145 M ≥ 5.5 events.
+## 1. EARTH Audit — Indonesian Seismicity (2024–2026)
 
-## EARTH Audit (In Progress)
+### 1.1 Protocol & Data Provenance (Verified 2026-12-04)
 
-*Pending execution of Tasks 1–5.*
+- **Primary catalogue (`earth/data/usgs_indonesia_m45_2024-2026.csv`):** 2,977 USGS ComCat events (2024-01-01 to 2026-12-02; lat −10.98° to +6.00°, lon 95.03° to 140.77°). Magnitude types across all 2,977 events: 2,585 `mb`, 390 `mww`, 2 `mwb`.
+- **Pre-registered sample (245 events, `earth/data/usgs_preregistered_245.csv`):**
+  - **Stratum A (`M ≥ 5.5`):** All **145** events (124 `mww`, 21 `mb`).
+  - **Stratum B (`M 4.5–5.4`):** Random **100** of the remaining 2,832 events drawn with `pandas.DataFrame.sample(n=100, random_state=20261204)` (`results/earth_random100_selection_seed20261204.csv`).
+- **Fixed matching rule (never widened):** `|t_second − t_usgs| ≤ 600 s` (±10 minutes) AND haversine epicentral distance `≤ 100.0 km`; tie-breaker: minimum `|Δt|`, then minimum distance.
+- **BMKG bulk-access status (probed 2026-12-04):**
+  - `https://repogempa.bmkg.go.id/eventcatalog` requires interactive email, institution, CSRF token, and image CAPTCHA (`reload-captcha`); programmatic bulk retrieval for 2024–2026 is not possible.
+  - `https://data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json`, `live30event.xml`, and `bmkg.go.id/gempabumi/gempabumi-m5` retain only recent days/weeks (15–30 events).
+  - **Implemented fallback (per pre-registered protocol):**
+    1. **EMSC FDSN** (`https://www.seismicportal.eu/fdsnws/event/1/query`, `minmag=3.5`, padded box lat −13°..8°, lon 93°..143°, 16,245 events fetched 2026-12-04) for the full 245 events. Every matched row records EMSC's contributing `auth` field (`EMSC`, `BMKG`, `NEIC`, `GFZ`), allowing explicit exclusion of `auth=NEIC` echoes (7/145 in M≥5.5; 8/97 in M4.5–5.4).
+    2. **Direct BMKG (`DJA` via ISC FDSN QuakeML)** (`http://www.isc.ac.uk/fdsnws/event/1/query?includeallorigins=true&includeallmagnitudes=true`, fetched 2026-12-04) across all 245 events: yields **41 direct BMKG matches in M ≥ 5.5** (38 true-event matches after flagging 3 aftershock cross-matches with `|Δt| > 30 s`, including **26/27 = 96.3% of clean 2024 M ≥ 5.5 events**) and **22 direct BMKG matches in M 4.5–5.4** (21 true-event matches), plus **19 additional BMKG-authored solutions inside EMSC** in M 4.5–5.4.
+- **Aftershock cross-match diagnostic (fixed ±10 min window artifact):** Across all 245 events, 1 EMSC match (`us6000qyv5`, `Δt = 323.7 s`) and 4 ISC-DJA matches (`us6000tlwi` `485.8 s`, `us6000s52c` `506.1 s`, `us7000mc4q` `69.7 s`, `us6000nq2i` `91.6 s`) occurred 1–8 minutes after a larger mainshock where the second catalogue lacked the aftershock. Both raw pre-registered-window results and aftershock-cleaned (`|Δt| ≤ 30 s`) results are reported below.
 
-## SKY Audit (In Progress)
+### 1.2 Match Rates & Discrepancy Summary (`results/earth_audit_summary.csv`, 2026-12-04)
 
-*Pending execution of Tasks 1–3.*
+| Comparison | Matched / N | \|ΔMag\| med / p90 / max | \|ΔDepth\| (km) med / p90 / max | ΔEpicentre (km) med / p90 / max | Depth-class flips (<70/70–300/>300) | Shallow-call flips (≤70 km) |
+|---|---:|---:|---:|---:|---:|---:|
+| **USGS vs EMSC (M ≥ 5.5, all 145)** | 145 / 145 (100.0%) | 0.00 / 0.10 / 0.20 | 6.0 / 23.3 / 36.0 | 7.3 / 14.2 / 35.3 | **9 / 145 (6.2%)** | **8 / 145 (5.5%)** |
+| USGS vs EMSC (M ≥ 5.5, excl. 7 NEIC echoes) | 138 / 138 (100.0%) | 0.00 / 0.10 / 0.20 | 6.5 / 23.6 / 36.0 | 7.6 / 14.3 / 35.3 | 9 / 138 (6.5%) | 8 / 138 (5.8%) |
+| **USGS vs EMSC (M 4.5–5.4, raw ±10 min)** | 97 / 100 (97.0%) | 0.00 / 0.30 / 1.00 | 3.8 / 33.0 / 77.0 | 8.5 / 27.1 / 96.0 | **6 / 97 (6.2%)** | **7 / 97 (7.2%)** |
+| USGS vs EMSC (M 4.5–5.4, excl. 1 aftershock) | 96 / 99 (97.0%) | 0.00 / 0.25 / 1.00 | 3.7 / 31.8 / 77.0 | 8.5 / 27.1 / 96.0 | 6 / 96 (6.3%) | 7 / 96 (7.3%) |
+| **USGS vs BMKG / ISC-DJA (M ≥ 5.5, raw)** | 41 / 145 (28.3%) | 0.14 / 0.46 / 2.00 | 12.0 / 32.0 / 48.0 | 13.8 / 34.4 / 53.4 | **5 / 41 (12.2%)** | **5 / 41 (12.2%)** |
+| **USGS vs BMKG / ISC-DJA (M ≥ 5.5, clean)** | 38 / 142 (26.8%) | 0.13 / 0.31 / 0.70 | **11.8 / 29.9 / 48.0** | **14.0 / 34.5 / 53.4** | **5 / 38 (13.2%)** | **5 / 38 (13.2%)** |
+| USGS vs BMKG / ISC-DJA (M ≥ 5.5, 2024 census) | 26 / 27 (96.3%) | 0.12 / 0.25 / 0.39 | 11.8 / 26.2 / 40.0 | 12.8 / 37.4 / 53.4 | 3 / 26 (11.5%) | 3 / 26 (11.5%) |
+| **USGS vs BMKG / ISC-DJA (M 4.5–5.4, clean)** | 21 / 99 (21.2%) | 0.42 / 0.70 / 0.88 | 14.5 / 40.2 / 50.0 | 12.5 / 24.9 / 47.2 | **2 / 21 (9.5%)** | **1 / 21 (4.8%)** |
+| USGS vs BMKG via EMSC (`auth=BMKG`, M 4.5–5.4) | 19 / 19 (100.0%) | 0.20 / 0.56 / 1.00 | 14.0 / 52.8 / 77.0 | 21.3 / 58.6 / 96.0 | 2 / 19 (10.5%) | 3 / 19 (15.8%) |
 
-## Verdict
+*Note on exact 70.0 km boundary:* Three matched events sit at exactly 70.0 km in the second catalogue (`us7000srci` EMSC 70.0 vs USGS 64.9 km; `us6000nk5a` BMKG-via-EMSC 70.0 vs USGS 98.5 km; `us6000mv6r` BMKG-DJA 70.0 vs USGS 20.0 km), which is why strict `<70` depth-class flips and `≤70` shallow-call flips differ by ±1 event.
+
+### 1.3 Magnitude Discrepancies Stratified by Magnitude Type (`results/earth_magtype_stratified.csv`)
+
+| Comparison | USGS `magType` | Second `magType` | N | \|ΔMag\| median | \|ΔMag\| p90 | \|ΔMag\| max | Signed median (2nd − USGS) |
+|---|---|---|---:|---:|---:|---:|---:|
+| USGS vs EMSC (M ≥ 5.5) | `mww` | `mw` | 121 | 0.00 | 0.10 | 0.20 | 0.00 |
+| USGS vs EMSC (M ≥ 5.5) | `mb` | `mb` | 21 | 0.00 | 0.10 | 0.10 | 0.00 |
+| USGS vs EMSC (M ≥ 5.5) | `mww` | `mb` | 3 | 0.10 | 0.10 | 0.10 | +0.10 |
+| USGS vs EMSC (M 4.5–5.4 clean) | `mb` | `mb` | 67 | 0.00 | 0.10 | 0.20 | 0.00 |
+| USGS vs EMSC (M 4.5–5.4 clean) | `mb` | `m` (BMKG) | 15 | 0.30 | 0.68 | 1.00 | −0.30 |
+| USGS vs EMSC (M 4.5–5.4 clean) | `mww` | `mw` | 7 | 0.00 | 0.04 | 0.10 | 0.00 |
+| USGS vs EMSC (M 4.5–5.4 clean) | `mww` | `mb` | 6 | 0.15 | 0.30 | 0.40 | +0.05 |
+| USGS vs BMKG-DJA (M ≥ 5.5 clean) | `mww` | `Mw` | 4 | 0.01 | 0.08 | 0.11 | +0.01 |
+| USGS vs BMKG-DJA (M ≥ 5.5 clean) | `mww` | `Mwp` | 23 | 0.14 | 0.26 | 0.39 | +0.14 |
+| USGS vs BMKG-DJA (M ≥ 5.5 clean) | `mww` | `M` | 11 | 0.20 | 0.60 | 0.70 | +0.20 |
+| USGS vs BMKG-DJA (M 4.5–5.4 clean) | `mb` | `mb` | 4 | 0.22 | 0.31 | 0.34 | +0.19 |
+| USGS vs BMKG-DJA (M 4.5–5.4 clean) | `mb` | `mB` | 11 | 0.64 | 0.75 | 0.77 | +0.64 |
+| USGS vs BMKG-DJA (M 4.5–5.4 clean) | `mww` | `Mwp` | 3 | 0.42 | 0.79 | 0.88 | +0.42 |
+
+### 1.4 Worst-5 Events per Metric (`results/earth_worst5_events.csv`)
+
+- **USGS vs EMSC (M ≥ 5.5, n=145):**
+  - **|ΔMag|:** `us6000tzer` (0.2), `us6000n1gi` (0.2), `us6000s711` (0.2), `us6000tm0u` (0.1), `us6000tm1j` (0.1).
+  - **|ΔDepth|:** `us7000sicu` (36.0 km: 22.0 vs 58.0), `us7000srbe` (35.3 km: 44.7 vs 80.0), `us7000tgl2` (35.0 km: 115.0 vs 150.0), `us6000qulk` (33.0 km: 10.0 vs 43.0), `us6000qulb` (33.0 km: 10.0 vs 43.0).
+  - **ΔEpicentre:** `us6000sr5z` (35.3 km), `us6000r3bg` (24.3 km), `us6000tkuf` (24.0 km), `us6000rjkv` (20.7 km), `us6000sm1v` (20.0 km).
+- **USGS vs BMKG / ISC-DJA (M ≥ 5.5 clean, n=38):**
+  - **|ΔMag|:** `us7000rnwd` (0.70: Mww 6.4 vs M 7.1), `us7000qx1z` (0.60: Mww 6.0 vs M 6.6), `us6000mwkd` (0.39: Mww 5.5 vs Mwp 5.89), `us7000mqdw` (0.32: Mww 5.5 vs Mwp 5.82), `us6000t8ec` (0.30: Mww 6.5 vs M 6.8). *(Raw ±10 min window adds aftershock cross-matches `us6000tlwi` and `us6000s52c`.)*
+  - **|ΔDepth|:** `us7000srb1` (48.0 km: 57.0 vs 105.0, Mww 7.8!), `us7000mrz8` (40.0 km: 39.0 vs 79.0), `us6000m2jp` (32.4 km: 62.6 vs 95.0), `us6000t8ec` (32.0 km: 42.0 vs 10.0), `us7000tymu` (29.0 km: 68.0 vs 97.0).
+  - **ΔEpicentre:** `us6000mkvx` (53.4 km), `us6000muc0` (41.6 km), `us6000nmzd` (39.8 km), `us6000nfw2` (34.9 km), `us6000ucij` (34.4 km).
+- **USGS vs EMSC (M 4.5–5.4 clean, n=96):**
+  - **|ΔMag|:** `us7000t0dr` (1.0: mb 4.5 vs BMKG m 3.5), `us6000nk5a` (0.8: mb 4.5 vs BMKG m 3.7), `us7000mybf` (0.5: mb 4.6 vs BMKG m 4.1), `us6000spps` (0.4: mb 4.6 vs BMKG m 4.2), `us7000t30r` (0.4: mww 5.0 vs EMSC mb 5.4).
+  - **|ΔDepth|:** `us6000pk4k` (77.0 km: 35.0 vs BMKG 112.0), `us7000srp0` (73.1 km: 83.1 vs EMSC 10.0), `us6000s8rv` (68.0 km: 10.0 vs EMSC 78.0), `us7000srdy` (55.9 km: 52.1 vs BMKG 108.0), `us7000mybf` (52.1 km: 62.1 vs BMKG 10.0).
+  - **ΔEpicentre:** `us7000srdy` (96.0 km), `us7000t0dr` (71.9 km), `us7000s0rg` (55.3 km), `us6000spps` (51.8 km), `us6000u3c5` (40.2 km).
+
+### 1.5 Depth-Class & Shallow-Call Flip Event Lists (`results/earth_depth_flips.csv`)
+
+- **USGS vs EMSC M ≥ 5.5 (9 depth-class flips / 8 shallow ≤70 flips):** `us6000tl1s` (65→72.8 km), `us7000st48` (72.0→62.7 km), `us7000srfx` (88.3→57.0 km), `us7000srci` (64.9→70.0 km, class flip only under <70), `us7000srcg` (75.1→69.6 km), `us7000srbe` (44.7→80.0 km), `us6000smj4` (67.0→90.5 km), `us7000qcik` (70.7→65.9 km), `us6000m2jp` (62.6→91.0 km).
+- **USGS vs BMKG / ISC-DJA M ≥ 5.5 (5 flips / 38 clean = 13.2%, ALL 5 shallow→intermediate):** `us7000tymu` (68.0→97.0 km, Mww 6.6), `us7000srb1` (57.0→105.0 km, Mww 7.8), `us7000mrz8` (39.0→79.0 km, Mww 5.8), `us6000muc0` (59.7→83.0 km, Mww 6.1), `us6000m2jp` (62.6→95.0 km, Mww 6.7).
+- **USGS vs EMSC M 4.5–5.4 (6 depth-class flips / 7 shallow ≤70 flips):** `us7000ssls` (70.9→57.0 km), `us6000pk4k` (35.0→112.0 km, BMKG), `us6000s8rv` (10.0→78.0 km), `us7000srdy` (52.1→108.0 km, BMKG), `us6000nk5a` (98.5→70.0 km, BMKG; ≤70 flip only), `us7000srp0` (83.1→10.0 km), `us7000lzt3` (75.2→35.0 km).
+- **USGS vs BMKG / ISC-DJA M 4.5–5.4 (2 depth-class flips / 1 shallow ≤70 flip):** `us6000mv6r` (20.0→70.0 km, <70 class flip only), `us7000lzt3` (75.2→35.0 km).
+
+### 1.6 Fixed / Default Depth Disclosure
+
+Default fixed depths (`10.0`, `33.0`, `35.0`, `58.0` km) occur frequently in **all three agencies**, not only EMSC:
+- **USGS:** 22.8% of M ≥ 5.5 (23 at 10.0 km, 10 at 35.0 km) and 47.4% of M 4.5–5.4 (38 at 10.0 km, 8 at 35.0 km).
+- **EMSC:** 26.9% of M ≥ 5.5 (27 at 10.0 km, 11 at 35.0 km; 60.7% integer depths) and 40.2% of M 4.5–5.4 (29 at 10.0 km, 9 at 35.0 km; 81.4% integer depths).
+- **BMKG (ISC-DJA):** 21.1% of clean M ≥ 5.5 (89.5% integer depths; 9/63 origins explicitly tagged `operator assigned` in QuakeML) and 19.1% of clean M 4.5–5.4 (57.1% integer depths).
+
+### 1.7 Figures Generated
+
+- `results/earth_depth_comparison.png` / `.svg`
+- `results/earth_discrepancy_cdfs.png` / `.svg`
+
+---
+
+## 2. EARTH Tasks 4–5 (Pariaman & Independent EMSC Audit Comparison)
+
+*In progress — next step.*
+
+---
+
+## 3. SKY Audit (Verification Only)
+
+*Pending execution.*
+
+---
+
+## 4. Verdict
 
 *To be completed once both audits are verified.*
