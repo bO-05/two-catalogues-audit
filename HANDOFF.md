@@ -2,7 +2,7 @@
 
 - **Repository:** Public repository `https://github.com/bO-05/two-catalogues-audit`, branch `main` (object format: SHA-256).
 - **Last updated:** 2026-12-04 UTC.
-- **Current state:** Core EARTH & SKY audits complete. **Deeper Dig Step 1 (37-target screen) and Step 2 (45 TRICERATOPS 1.1.0 runs on top 3 ranked candidates) COMPLETED and PUSHED.** Proceeding to Step 3 (odd/even, `2×P` fold, phase-0.5 secondary check, diagnostic plots, and final verdicts).
+- **Current state:** **ALL CORE AUDITS AND DEEPER DIG STEPS 1–3 COMPLETED AND PUSHED.** (EARTH Tasks 1–5, SKY Tasks 1–3, one-page Verdict, and Deeper Dig Steps 1–3 all verified and live on `main`.)
 
 ## Headline Numbers (All Verified 2026-12-04)
 
@@ -71,6 +71,12 @@ python3 sky/plot_sky.py
     - `TIC 279569707` (SPOC S2): FPP `1.0000` (15/15), binned depth `45,193 / 50,036 ppm`, dominant `SEBx2P` (10) / `PEBx2P` (2) / `EBx2P` (2) → **KILLED**.
     - `TIC 309658221` (SPOC S1): FPP `1.0000` (15/15), binned depth `16,985 / 25,533 ppm`, dominant `SEBx2P` (12) / `BEBx2P` (2) → **KILLED**.
 
+- **Step 3 (COMPLETED & PUSHED):** Odd/even consistency, `2×P` phase-folding, narrow/broad phase-0.5 checks, independent second-sector verification, and 6-panel diagnostic figure (`sky-deeper-dig/step3_oddeven_secondary.{csv,json}`, `results/sky_deeper_dig_folds.{png,svg}`):
+  - **`TIC 438467637` (Rank 1): KILLED** — `O−E = +33.33σ` in S62 (`+34.67σ` in S63); `2×P = 2.3226 d` detached EB (`3.49%` / `1.20%` core eclipses, `−11.26σ` quadrature brightening).
+  - **`TIC 279569707` (Rank 2): KILLED** — `O−E = −139.98σ` in S2 (`−25.98σ` in S3); `2×P = 3.9871 d` detached EB (`8.03%` / `1.35%` core eclipses, `−28.90σ` ellipsoidal quadrature brightening).
+  - **`TIC 309658221` (Rank 3): KILLED** — `O−E = +13.11σ` in S1 (`+14.11σ` in S2); `2×P = 7.5911 d` detached EB (`2.87%` / `1.85%` core eclipses).
+
 ## Blockers / Next Steps
 
-- **Exact next step:** Run **Deeper Dig Step 3** (`sky-deeper-dig/step3_oddeven_secondary.py`) for odd/even depth consistency, `2×P` fold, narrow/broad phase-0.5 secondary check, second-sector verification, and diagnostic plots (`results/sky_deeper_dig_folds.{png,svg}`), add final per-target `SURVIVES` / `KILLED` / `NOT RUN` lines to `RESULTS.md`, update `HANDOFF.md`, commit, and push.
+- **No open blockers.** All pre-registered EARTH, SKY, and Deeper Dig deliverables are complete, verified, and pushed to `main`.
+- **Reproducibility (Deeper Dig):** Run `step1_physics_screen.py`, `step2a_fetch_and_inspect.py`, `step2_triceratops.py` (in a Python 3.11 env with `numpy<2`, `scipy==1.13.1`, `setuptools<81`, `lightkurve`, `triceratops==1.1.0`), and `step3_oddeven_secondary.py`.

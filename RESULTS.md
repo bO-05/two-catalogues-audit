@@ -249,6 +249,23 @@ Both audits evaluate the same empirical principle across two domains: a catalogu
 | 2 | `279569707` | SPOC S2 (120 s) | 1.902 M☉, 2.338 R☉, 7,675 K, 2.538 mas | 8,418 | 45,193 / 50,036 | 0.9327 | 15 (10 + 5) | **1.0000 / 1.0000 / 1.0000** | 0.0 / 0.0 | `SEBx2P` (10), `PEBx2P` (2), `EBx2P` (2), `DEBx2P` (1) | **KILLED** |
 | 3 | `309658221` | SPOC S1 (120 s) | 1.997 M☉, 3.949 R☉, 6,744 K, 2.059 mas | 9,062 | 16,985 / 25,533 | 0.9865 | 15 (10 + 5) | **1.0000 / 1.0000 / 1.0000** | 0.0 / 0.0 | `SEBx2P` (12), `BEBx2P` (2), `SEB` (1) | **KILLED** |
 
-### 6.3 Step 3 — Odd/Even, 2×P Fold, Secondary Eclipse & Final Per-Target Verdicts
+### 6.3 Step 3 — Odd/Even, 2×P Fold, Secondary Eclipse & Final Per-Target Verdicts (`sky-deeper-dig/step3_oddeven_secondary.csv`, `step3_oddeven_secondary.json`, 2026-12-04)
 
-*Pending Step 2.*
+Folding each Step-2 target at both the reported period `P` and `2×P` (unflattened PDCSAP and 0.7 d SG-flattened, plus an independent second TESS sector) independently proves that **all three targets are detached eclipsing binaries folded at half their true orbital period (`2×P`)**, directly confirming TRICERATOPS's `x2P` kills:
+
+| Rank | TIC ID | Sector (2nd Sector) | Reported P → True 2×P (d) | Odd / Even Depth at P (Unflat. PDCSAP, ppm) | O−E Significance (Unflat. / SG-0.7d / 2nd Sec) | Phase-0.5 at P Narrow / Broad ±0.15 d (Unflat. ppm, σ) | 2×P Primary / Secondary Core Depth (ppm) | D_sec / D_pri |
+|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| 1 | `438467637` | S62 (S63) | 1.161318 → **2.322636** | 29,203±544 / 10,019±188 | **+33.33σ** / +24.09σ / **+34.67σ** | −316 (−6.49σ) / −339 (**−11.26σ** quad. bright.) | **34,903 / 12,027** (3.49% / 1.20%) | 0.344 |
+| 2 | `279569707` | S2 (S3) | 1.993539 → **3.987078** | 12,805±80 / 75,434±440 | **−139.98σ** / −80.13σ / **−25.98σ** | −1,085 (−22.05σ) / −1,004 (**−28.90σ** ellip. bright.) | **80,286 / 13,482** (8.03% / 1.35%) | 0.172 |
+| 3 | `309658221` | S1 (S2) | 3.795563 → **7.591126** | 23,795±470 / 16,894±238 | **+13.11σ** / +4.62σ / **+14.11σ** | −210 (−1.94σ) / −162 (−1.91σ) | **28,726 / 18,516** (2.87% / 1.85%) | 0.710 |
+
+- **Note on phase-0.5 at reported `P`:** Because the true period is `2×P`, phase `0.5` at the half-period `P` corresponds to orbital quadratures (`0.25` and `0.75`) of the true binary; accordingly, unflattened PDCSAP shows statistically strong *brightening* (negative depth) at phase 0.5 of `P` on `TIC 438467637` (`−11.26σ`, ellipsoidal excess `+821 ppm`) and `TIC 279569707` (`−28.90σ`, ellipsoidal excess `+2,757 ppm`), while the secondary eclipse sits at alternating cycles of `P` (phase `0.5` of `2×P`). Under 0.7 d SG flattening, filter ringing around the 3.5% eclipse on `TIC 438467637` creates an artificial `+480 ppm` (`+5.74σ`) dip at phase 0.5 of `P`.
+- **Diagnostic figure:** `results/sky_deeper_dig_folds.png` / `.svg`.
+
+#### Final Per-Target Verdicts (Step 2 & Step 3)
+
+- **`TIC 438467637` (Rank 1): KILLED** — TRICERATOPS `FPP = 1.000000` (`15/15` runs, `NFPP = 0.0`, dominated by `PEBx2P`/`DEBx2P`), corroborated by a `+33.33σ` odd/even split in S62 (`+34.67σ` in S63) resolving a `2.3226 d` detached eclipsing binary (`3.49%` primary / `1.20%` secondary core eclipses, ellipsoidal modulation).
+- **`TIC 279569707` (Rank 2): KILLED** — TRICERATOPS `FPP = 1.000000` (`15/15` runs, `NFPP = 0.0`, dominated by `SEBx2P`/`PEBx2P`/`EBx2P`), corroborated by a `−139.98σ` odd/even split in S2 (`−25.98σ` in S3) resolving a `3.9871 d` detached eclipsing binary (`8.03%` primary / `1.35%` secondary core eclipses, `−28.90σ` quadrature ellipsoidal brightening).
+- **`TIC 309658221` (Rank 3): KILLED** — TRICERATOPS `FPP = 1.000000` (`15/15` runs, `NFPP = 0.0`, dominated by `SEBx2P`/`BEBx2P`), corroborated by a `+13.11σ` odd/even split in S1 (`+14.11σ` in S2) resolving a `7.5911 d` detached eclipsing binary (`2.87%` primary / `1.85%` secondary core eclipses).
+
+**Deeper Dig bottom line:** Across the entire 40-target uncatalogued periodic survivor pool, 3 were previously killed/demoted, 30 of the remaining 37 are already flagged as Gaia DR4 binary/variability suspects, and the top 3 of the 7 flag-free candidates are all unanimously killed (`0/3` survive; `45/45` TRICERATOPS runs `FPP = 1.0000`) and independently proven across two sectors each to be half-period-aliased eclipsing binaries. The remaining 4 flag-free targets (`TIC 344800831` faint `G=19.15` DR4 mismatch, plus `TIC 465453262`, `TIC 307990280`, and `TIC 451027736` with `b=0` density ratios `24.1×`–`38.1×`, worse than the killed hero's `19.4×`) were not run under the top-3 protocol (`NOT RUN`).
