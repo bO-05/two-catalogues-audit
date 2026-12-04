@@ -160,6 +160,28 @@ Default fixed depths (`10.0`, `33.0`, `35.0`, `58.0` km) occur frequently in **a
 
 ---
 
-## 4. Verdict
+## 4. Verdict: One-Page Audit Synthesis (2026-12-04)
 
-*To be completed once both audits are verified.*
+Both audits evaluate the same empirical principle across two domains: a catalogue row is a time-stamped model solution, not a settled physical fact.
+
+### EARTH Audit: Indonesian Seismicity (USGS vs EMSC & BMKG / ISC-DJA, 2024–2026)
+
+- **(a) Non-specialist relying on the catalogue:** Expect a single agency's focal depth or location to move by roughly 6–14 km routinely and by 23–35 km in the worst 10% of M ≥ 5.5 earthquakes (USGS–EMSC median `|ΔDepth|` 6.0 km, p90 23.3 km; USGS–BMKG ISC-DJA clean median 11.8 km, p90 29.9 km; epicentre medians 7.3 km and 14.0 km), with **6.2% (9/145 vs EMSC) to 13.2% (5/38 vs BMKG-DJA)** of M ≥ 5.5 quakes flipping across the 70 km shallow/intermediate hazard boundary (including the Mww 7.8 `us7000srb1`, USGS 57.0 km shallow vs BMKG-DJA 105.0 km intermediate), so official tsunami and shaking advisories should be read alongside revisions rather than from a single first alert.
+- **(b) Scientist using one catalogue as ground truth:** Treating any single seismic catalogue as unbiased ground truth introduces systematic depth, epicentre, and scale errors: 19%–47% of focal depths across USGS, EMSC, and BMKG-DJA sit on default fixed values (`10`, `33`, `35`, `58` km), cross-agency `|ΔMag|` is near zero only when magnitude types match (USGS `mww` vs EMSC `mw` median 0.00, max 0.20, n=121) but rises to median 0.64 when comparing USGS `mb` against BMKG `mB` (n=11), and matching across catalogues with a ±10 min window without a tight origin-time tie-breaker (`|Δt| ≤ 30 s`) cross-matches 4 M ≥ 5.5 events in EMSC (inflating max `|ΔMag|` from 0.20 to 1.30) and 4 events in ISC-DJA onto nearby mainshocks.
+- **(c) Journalist quoting a single catalogue line:** Always quote the agency, magnitude type, and revision timestamp rather than an initial headline: for the 2 Dec 2026 Pariaman event, BMKG revised its own bulletin within hours from initial `M 5.5 / 55 km` (card labelled `Payakumbuh-Sumbar`) to official `M 5.2 / 74 km` (`+19.0 km`, `−0.3` magnitude), leaving a post-revision `37.3 km` depth gap and `37.1 km` epicentre gap against USGS reviewed `Mww 5.0 / 111.3 km` (both >90th-percentile outliers) while GFZ (`Mw 4.99 / 72.3 km`) and EMSC (`Mw 5.0 / 69.2 km`, shallow `<70 km`) span the 70 km boundary.
+
+### SKY Audit: TESS Periodic Transit-Candidate Verification (57 Survivors, 79 Gaia DR4 Targets)
+
+- **(a) Non-specialist relying on the catalogue:** Passing automated transit detection, light-curve vetting, centroid vetting, and an archive novelty check does not make a periodic dip a planet: 2 of the 57 centroid-clean survivors are already known TOI false positives (`TOI 1101.01`, `TOI 1993.01`), 35 of 79 uncatalogued survivors carry Gaia DR4 non-single-star binary orbits (and 18 carry Gaia `ECL` eclipsing-binary flags), and both top-ranked candidates (`TIC 356584675` and `TIC 394340319`) were killed at the probabilistic false-positive gate (`TRICERATOPS FPP ≥ 0.918` in 42/42 runs and `FPP = 1.0000` in 20/20 runs) and remain killed.
+- **(b) Scientist using one catalogue as ground truth:** Cross-matching against a single archive or trusting single-instrument vetting misses both already-known objects and unresolved blends: the pipeline's blind recovery of 12/12 confirmed planets within `0.0005%`–`0.0707%` of live NASA Exoplanet Archive periods (17/17 catalogued survivors within `0.1159%`) validates period recovery, while independent Gaia DR4 stellar parameters (`R* = 1.775 R☉`, `M* = 1.1935 M☉`) mathematically force a `4.03×` stellar-density mismatch (`19.39×` at `b=0`, `a/R* = 4.773` vs `7.595`) on `TIC 356584675` and a `3×` duration mismatch (`2.21 h` vs `6.66 h`) plus NSS binary flag on `TIC 394340319`; meanwhile, auditing requires bundling raw run artifacts because the TRICERATOPS `.pkl` outputs, multi-sector light-curve extractions, and `vespa` (`NOT DONE`) cannot be re-executed from summary files alone.
+- **(c) Journalist quoting a single catalogue line:** Report the 40 uncatalogued TESS signals strictly as unvetted *candidates* rather than discoveries, state exact reconciled funnel counts (`57 = 40 uncatalogued + 12 known planets + 2 TOI PC + 1 TOI APC + 2 TOI FP`, `0/79` in Gaia DR4's exoplanet-candidate table), and publish the kills alongside the survivors: the two fully vetted candidates failed false-positive validation despite clean 3-sector depth consistency (`7,079 ± 89 ppm`), on-target centroids, clean Gaia DR4 astrometry (`RUWE = 0.9538`), and zero archive hits as of 2026-12-04.
+
+---
+
+## 5. Completeness & Disclosure Ledger
+
+- **Done & verified from primary data/APIs:** EARTH Tasks 1–5 (EMSC full 245-event audit, ISC-DJA direct BMKG 41-raw / 38-clean M≥5.5 + 22-raw / 21-clean M4.5–5.4 audit, Pariaman 6-agency primary-source verification, exact reconciliation with the independent EMSC audit) and SKY Tasks 1–3 (57-survivor funnel reconciliation, live NEA TAP period check for all 17 catalogued survivors, independent Seager & Mallén-Ornelas physics check of both kills, live NEA TAP zero-hit check, and exact 79-target Gaia DR4 verification).
+- **Not done / not verifiable from package (explicitly disclosed):**
+  - *BMKG 2024–2026 bulk catalogue download:* **Not done** (`repogempa.bmkg.go.id/eventcatalog` is gated by interactive email/institution/CSRF/image CAPTCHA; mitigated via pre-registered EMSC full-245 fallback plus direct official BMKG `DJA` origins from ISC FDSN QuakeML for 38 clean M≥5.5 events—including 26/27 = 96.3% of clean 2024 M≥5.5—and 21 clean M4.5–5.4 events, plus 19 BMKG-authored EMSC M4.5–5.4 rows).
+  - *SKY raw light-curve/TPF extractions, 3-sector bootstrap centroids, TRICERATOPS `.pkl` runs, and reserve NSS orbital elements (`P=461.5 d, e=0.19`):* **Not verifiable from package** (summary reports and CSVs verified for arithmetic and physical consistency; raw `.pkl`/JSON/FITS files not bundled).
+  - *SKY `vespa` FPP:* **Not done** (environment/build failure disclosed in package; no value estimated).

@@ -109,9 +109,9 @@ def plot_discrepancy_cdfs(emsc, bmkg):
         ax.axhline(0.5, color=C_REF, linestyle=":", linewidth=0.9, alpha=0.6)
         ax.axhline(0.9, color=C_REF, linestyle="--", linewidth=0.9, alpha=0.6)
         if col == "abs_dDepth_km":
-            ax.axvline(37.281, color=C_FLIP, linestyle="-.", linewidth=1.3, label="Pariaman rev. (37.3 km)")
+            ax.axvline(37.281, color=C_FLIP, linestyle="-.", linewidth=1.3, label="Pariaman rev. (37.3 km depth / 37.1 km epi.)")
         elif col == "dEpicentre_km":
-            ax.axvline(37.0, color=C_FLIP, linestyle="-.", linewidth=1.3, label="Pariaman rev. (~37 km)")
+            ax.axvline(37.069, color=C_FLIP, linestyle="-.", linewidth=1.3, label="Pariaman rev. (37.3 km depth / 37.1 km epi.)")
         ax.set_xlabel(xlabel)
         ax.set_title(title, fontsize=10.2)
         ax.set_xlim(*xlim)
