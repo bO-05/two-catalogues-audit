@@ -91,9 +91,36 @@ Default fixed depths (`10.0`, `33.0`, `35.0`, `58.0` km) occur frequently in **a
 
 ---
 
-## 2. EARTH Tasks 4–5 (Pariaman & Independent EMSC Audit Comparison)
+## 2. EARTH Tasks 4–5 — Pariaman Primary Audit & Independent EMSC Audit Comparison
 
-*In progress — next step.*
+### 2.1 Pariaman, 2 December 2026 — Primary-Source Verification (`earth/pariaman_audit.md`, `results/pariaman_primary_verification.json`, 2026-12-04)
+
+- **Confirmed primary solutions:**
+  - **USGS (reviewed, `us6000uf1n`):** `2026-12-02T13:17:48.163Z`, **`Mww 5.0 ± 0.098`**, depth **`111.281 ± 6.303 km`**, `0.6007°S, 99.9295°E` (`21 km W of Pariaman`, horizontal error `±9.64 km`). Identical in live GeoJSON API and `usgs_indonesia_m45_2024-2026.csv`.
+  - **BMKG (official page `bmkg.go.id/gempabumi/20261202202011`):**
+    - Initial bulletin card (released `20:20:11 WIB`): `M 5.5`, depth `55 km`, `0.76°S, 99.71°E`, origin `20:17:44 WIB`.
+    - Revised update (*Siaran Pers* body, same page): **`M 5.2`**, depth **`74 km`**, `0.81°S, 99.67°E` (`55 km barat daya Pariaman`, at sea); intermediate-depth oblique thrust in subducting Indo-Australian plate; `TIDAK BERPOTENSI TSUNAMI`; felt IV MMI in Padang Pariaman, Pasaman, Padang Panjang, Bukittinggi, Padang (and III MMI in Mentawai, Mukomuko, Kerinci); no aftershocks detected by `20:35 WIB`.
+    - BMKG self-revision: `+19.0 km` depth, `−0.3` magnitude, `7.12 km` epicentre shift. Post-revision USGS–BMKG gap: **`37.3 km` depth**, **`0.2` magnitude**, **`37.1 km` epicentre** (down from initial `56.3 km` depth / `0.5` magnitude, though epicentre separation widened from `30.2 km` to `37.1 km`).
+- **Three corrections to `pariaman-case.md`:**
+  1. **GFZ primary solution:** `pariaman-case.md` carried an unverified aggregator read (`M 5.5 / 58.9 km`). Primary GFZ GEOFON FDSN (`gfz2026xvtx`) reports **`Mw 4.99`** (ISC: `mb 5.46`), depth **`72.3 km`**, `0.689°S, 99.862°E`.
+  2. **Post-revision epicentre distance:** Exact haversine distance between USGS (`-0.6007°, 99.9295°`) and BMKG revised (`-0.81°, 99.67°`) is **`37.1 km`** (`37.069 km`), not `~34 km`.
+  3. **BMKG initial card place label:** The live BMKG page title and parameter card print **`49 km BaratDaya PAYAKUMBUH-SUMBAR`**, not `49 km SW of Pariaman` (the press release text below correctly locates it off Padang Pariaman).
+- **Additional primary agencies:** **EMSC** (`20261202_0000180`) reports **`Mw 5.0` at `69.2 km`** (placing the event on the **shallow <70 km** side of the boundary, 42.1 km shallower than USGS); **Geoscience Australia (`AUST`, ISC)** reports `Mwp 5.24 / mb 5.35` at **`95.2 km`**; **MOS (ISC)** reports `MB 5.6` at **`80.0 km`**.
+- **Typical or outlier?** **Outlier (>p90)** in both focal depth (`37.3 km` > EMSC M≥5.5 p90 `23.3 km` and max `36.0 km`; > BMKG-DJA M≥5.5 clean p90 `29.9 km`) and epicentre (`37.1 km` > EMSC p90 `14.2 km`; > BMKG-DJA p90 `34.5 km`). In magnitude (`0.2`), typical for USGS `mww` vs BMKG `M` (median `0.20`).
+
+### 2.2 Reconciliation Against the Independent USGS–EMSC Audit (`results/earth_emsc_reconciliation.json`, 2026-12-04)
+
+| Metric | Independent EMSC Audit (2026-12-04) | This Audit — USGS vs EMSC | This Audit — USGS vs BMKG (`ISC-DJA`, clean) | Exact Cause of Difference (Verified) |
+|---|---:|---:|---:|---|
+| EMSC pool size | 2,776 | 16,245 (2,776 in strict box `minmag≥4.5`) | — | Querying `minmag=3.5` + 2° box padding captures M 3.5–4.4 EMSC/BMKG matches missed at `minmag=4.5`. |
+| M ≥ 5.5 match rate | 145 / 145 (100%) | 145 / 145 (100%) | 38 / 142 (26.8%; 26/27 = 96.3% in 2024) | Identical on EMSC; ISC-DJA reflects BMKG bulletin ingestion lag in 2025–2026. |
+| M ≥ 5.5 `|ΔMag|` max / `≥0.3` | 1.30 / 4 (2.8%) | **0.20 / 0 (0.0%)** | 0.70 / 5 (13.2%) | **Tie-breaker:** breaking multi-candidate ties by `min_dist` reproduces `max=1.30` and `4` events `≥0.3` (aftershock cross-matches); breaking ties by `min_dt` matches every M≥5.5 within ≤6 s (`max=0.20`, `0` events `≥0.3`). |
+| M ≥ 5.5 `|ΔDepth|` med / p90 / max | 6.0 / 23.5 / 36.0 km | **6.0 / 23.3 / 36.0 km** | **11.8 / 29.9 / 48.0 km** | Exact match on median & max (`us7000sicu`); `23.5` vs `23.26 km` is higher-index vs linear 90th-percentile interpolation. BMKG-DJA gaps are ~2× larger. |
+| M ≥ 5.5 `ΔEpicentre` med / max | 7.1 / 35.3 km | **7.3 / 35.3 km** | **14.0 / 53.4 km** | `7.08 km` reproduces exactly under `min_dist` tie-breaking vs `7.32 km` under `min_dt`. |
+| M ≥ 5.5 depth-class / shallow flips | 9/145 (6.2%) / 8 | **9/145 (6.2%) / 8** | **5/38 (13.2%) / 5** | Exact match on EMSC; BMKG-DJA flip rate is >2× higher. |
+| M 4.5–5.4 matched / max `|ΔDepth|` | 92/100 / 76.6 km (`us6000t977`) | **97/100 (96 clean) / 77.0 km (`us6000pk4k`)** | 21/99 / 50.0 km (`us6000mv6r`) | Two exact causes: (1) `random.Random(20261204).sample` (stdlib, selects `us6000t977`) vs `pandas.sample(random_state=20261204)`; (2) `minmag=4.5` drops M 3.5–4.4 EMSC/BMKG counterparts (our sample drops from 97 to 84 matches at `minmag=4.5`). |
+
+*Fixed/default depth check across both second agencies:* Fixed default depths (`10`, `33`, `35`, `58` km) affect **all three agencies** (USGS 22.8% M≥5.5 / 47.4% M4.5–5.4; EMSC 26.9% / 40.2%; BMKG-DJA 21.1% / 19.1%, with 89.5% of M≥5.5 BMKG-DJA depths rounded to whole kilometres and 9/63 explicitly tagged `operator assigned`). Thus fixed-depth reporting contributes materially to apparent cross-agency depth disagreements in both EMSC and BMKG.
 
 ---
 

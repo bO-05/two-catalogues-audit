@@ -1,0 +1,64 @@
+{
+  "emsc_full_minmag35_padded_count": 16245,
+  "emsc_strict_box_minmag45_count": 2776,
+  "m55_box45_min_dt": {
+    "n_matched": 145,
+    "dMag_med": 0.0,
+    "dMag_p90": 0.1,
+    "dMag_max": 0.2,
+    "dMag_ge03": 0,
+    "dDepth_med": 6.0,
+    "dDepth_p90_linear": 23.26,
+    "dDepth_p90_higher": 23.5,
+    "dDepth_max": 36.0,
+    "dEpi_med": 7.322,
+    "dEpi_p90": 14.19,
+    "dEpi_max": 35.316
+  },
+  "m55_box45_min_dist": {
+    "n_matched": 145,
+    "dMag_med": 0.0,
+    "dMag_p90": 0.1,
+    "dMag_max": 1.3,
+    "dMag_ge03": 4,
+    "dDepth_med": 6.0,
+    "dDepth_p90_linear": 23.26,
+    "dDepth_p90_higher": 23.5,
+    "dDepth_max": 36.0,
+    "dEpi_med": 7.08,
+    "dEpi_p90": 14.027,
+    "dEpi_max": 35.316
+  },
+  "m55_box45_first_in_list": {
+    "n_matched": 145,
+    "dMag_med": 0.0,
+    "dMag_p90": 0.36,
+    "dMag_max": 1.9,
+    "dMag_ge03": 16,
+    "dDepth_med": 6.4,
+    "dDepth_p90_linear": 24.42,
+    "dDepth_p90_higher": 24.5,
+    "dDepth_max": 45.0,
+    "dEpi_med": 8.289,
+    "dEpi_p90": 18.935,
+    "dEpi_max": 93.437
+  },
+  "our_rand100_matched_in_box45": 84,
+  "us6000t977_check": {
+    "in_our_pandas_rand100": false,
+    "usgs_time": "2026-06-30T14:26:41.355Z",
+    "usgs_mag": 4.8,
+    "usgs_depth_km": 5.368,
+    "emsc_matches": [
+      {
+        "emsc_id": "20260630_0000189",
+        "auth": "EMSC",
+        "mag": 4.6,
+        "depth_km": 82.0,
+        "dist_km": 16.82,
+        "dt_sec": 8.71
+      }
+    ]
+  },
+  "us6000t977_in_stdlib_random_sample": true
+}
