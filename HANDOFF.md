@@ -2,7 +2,7 @@
 
 - **Repository:** Public repository `https://github.com/bO-05/two-catalogues-audit`, branch `main` (object format: SHA-256).
 - **Last updated:** 2026-12-04 UTC.
-- **Current state:** Core EARTH & SKY audits complete. **Deeper Dig Step 1 (37-target physics screen & Gaia DR4 ranking) COMPLETED and PUSHED.** Proceeding to Step 2 (TRICERATOPS on top 3 ranked candidates).
+- **Current state:** Core EARTH & SKY audits complete. **Deeper Dig Step 1 (37-target screen) and Step 2 (45 TRICERATOPS 1.1.0 runs on top 3 ranked candidates) COMPLETED and PUSHED.** Proceeding to Step 3 (odd/even, `2×P` fold, phase-0.5 secondary check, diagnostic plots, and final verdicts).
 
 ## Headline Numbers (All Verified 2026-12-04)
 
@@ -65,6 +65,12 @@ python3 sky/plot_sky.py
     2. `TIC 279569707` (sector 2, P = 1.993539 d, dur 3.168 h vs exp 4.78 h, `rho_ratio_b0 = 3.350`, SNR 59.0, DR4 `R* = 2.338 R☉`, `M* = 1.902 M☉`, `Teff = 7,675 K`, RUWE masked)
     3. `TIC 309658221` (sector 1, P = 3.795563 d, dur 4.320 h vs exp 9.92 h, `rho_ratio_b0 = 11.538`, SNR 65.4, DR4 `R* = 3.949 R☉`, `M* = 1.997 M☉`, `Teff = 6,744 K`, RUWE masked)
 
+- **Step 2 (COMPLETED & PUSHED):** Ran TRICERATOPS `1.1.0` (`N = 100,000` draws/run, 10 Config C + 5 Config A = 15 runs/target, 45 runs total, Gaia DR4 overrides) on all top 3 candidates (`sky-deeper-dig/step2_triceratops_runs.csv`, `step2_triceratops_summary.json`).
+  - **0 / 3 survive — ALL THREE KILLED (`FPP = 1.000000`, `NFPP = 0.0` in 45/45 runs):**
+    - `TIC 438467637` (TESS-SPOC S62): FPP `1.0000` (15/15), binned depth `23,709 / 24,077 ppm`, dominant `PEBx2P` (8) / `DEBx2P` (4) → **KILLED**.
+    - `TIC 279569707` (SPOC S2): FPP `1.0000` (15/15), binned depth `45,193 / 50,036 ppm`, dominant `SEBx2P` (10) / `PEBx2P` (2) / `EBx2P` (2) → **KILLED**.
+    - `TIC 309658221` (SPOC S1): FPP `1.0000` (15/15), binned depth `16,985 / 25,533 ppm`, dominant `SEBx2P` (12) / `BEBx2P` (2) → **KILLED**.
+
 ## Blockers / Next Steps
 
-- **Exact next step:** Execute **Deeper Dig Step 2** (`sky-deeper-dig/step2_triceratops.py`): fetch TESS light curves for `TIC 438467637`, `TIC 279569707`, and `TIC 309658221`, re-measure depth/ephemeris (`QUALITY == 0`, 0.7 d SG flatten, no sigma-clip), run multi-run TRICERATOPS with Gaia DR4 stellar overrides (pass bar `FPP < 0.5` and `NFPP < 1e-3`), commit and push. Then run **Step 3** (odd/even, `2×P` fold, phase-0.5 secondary check, diagnostic plots, final verdicts).
+- **Exact next step:** Run **Deeper Dig Step 3** (`sky-deeper-dig/step3_oddeven_secondary.py`) for odd/even depth consistency, `2×P` fold, narrow/broad phase-0.5 secondary check, second-sector verification, and diagnostic plots (`results/sky_deeper_dig_folds.{png,svg}`), add final per-target `SURVIVES` / `KILLED` / `NOT RUN` lines to `RESULTS.md`, update `HANDOFF.md`, commit, and push.

@@ -1,0 +1,239 @@
+{
+  "279569707": {
+    "tic_id": 279569707,
+    "rank": 2,
+    "sector": 2,
+    "author": "SPOC",
+    "exptime_s": 120.0,
+    "period_d": 1.993539,
+    "t0_btjd": 1356.082468,
+    "tic_defaults": {
+      "mass": 1.7864,
+      "rad": 1.97832,
+      "Teff": 7801.0,
+      "plx": null
+    },
+    "dr4_overrides": {
+      "mass": 1.9018,
+      "rad": 2.3375,
+      "Teff": 7674.6763,
+      "plx": 2.538282275397995,
+      "logg": 3.9777
+    },
+    "total_runs": 15,
+    "FPP_all_mean": 1.0,
+    "FPP_all_median": 1.0,
+    "FPP_all_min": 1.0,
+    "FPP_all_max": 1.0,
+    "NFPP_all_median": 0.0,
+    "NFPP_all_max": 0.0,
+    "dominant_scenario_counts": {
+      "SEBx2P": 10,
+      "PEBx2P": 2,
+      "EBx2P": 2,
+      "DEBx2P": 1
+    },
+    "configs": {
+      "C": {
+        "n_runs": 10,
+        "n_bins": 140,
+        "binned_tdepth_ppm": 45193.3,
+        "binned_ferr_ppm": 455.4,
+        "target_flux_ratio": 0.9327,
+        "FPP_mean": 1.0,
+        "FPP_median": 1.0,
+        "FPP_std": 0.0,
+        "FPP_min": 1.0,
+        "FPP_max": 1.0,
+        "NFPP_mean": 0.0,
+        "NFPP_median": 0.0,
+        "NFPP_max": 0.0,
+        "top_scenario_counts": {
+          "SEBx2P": 10
+        }
+      },
+      "A": {
+        "n_runs": 5,
+        "n_bins": 140,
+        "binned_tdepth_ppm": 50036.2,
+        "binned_ferr_ppm": 194.7,
+        "target_flux_ratio": 0.9327,
+        "FPP_mean": 1.0,
+        "FPP_median": 1.0,
+        "FPP_std": 0.0,
+        "FPP_min": 1.0,
+        "FPP_max": 1.0,
+        "NFPP_mean": 0.0,
+        "NFPP_median": 0.0,
+        "NFPP_max": 0.0,
+        "top_scenario_counts": {
+          "PEBx2P": 2,
+          "EBx2P": 2,
+          "DEBx2P": 1
+        }
+      }
+    },
+    "pass_bar_FPP_lt_05": false,
+    "pass_bar_NFPP_lt_1e3": true,
+    "triceratops_verdict": "KILLED"
+  },
+  "438467637": {
+    "tic_id": 438467637,
+    "rank": 1,
+    "sector": 62,
+    "author": "TESS-SPOC",
+    "exptime_s": 200.0,
+    "period_d": 1.161318,
+    "t0_btjd": 2990.044207,
+    "tic_defaults": {
+      "mass": 1.9214,
+      "rad": 2.13169,
+      "Teff": 8293.0,
+      "plx": null
+    },
+    "dr4_overrides": {
+      "mass": 2.4559,
+      "rad": 1.9299,
+      "Teff": 12830.13,
+      "plx": 1.506699822350413,
+      "logg": 4.2544
+    },
+    "total_runs": 15,
+    "FPP_all_mean": 1.0,
+    "FPP_all_median": 1.0,
+    "FPP_all_min": 1.0,
+    "FPP_all_max": 1.0,
+    "NFPP_all_median": 0.0,
+    "NFPP_all_max": 0.0,
+    "dominant_scenario_counts": {
+      "SEB": 1,
+      "DEBx2P": 4,
+      "PEBx2P": 8,
+      "EBx2P": 1,
+      "SEBx2P": 1
+    },
+    "configs": {
+      "C": {
+        "n_runs": 10,
+        "n_bins": 140,
+        "binned_tdepth_ppm": 23709.0,
+        "binned_ferr_ppm": 243.5,
+        "target_flux_ratio": 0.8552,
+        "FPP_mean": 1.0,
+        "FPP_median": 1.0,
+        "FPP_std": 0.0,
+        "FPP_min": 1.0,
+        "FPP_max": 1.0,
+        "NFPP_mean": 0.0,
+        "NFPP_median": 0.0,
+        "NFPP_max": 0.0,
+        "top_scenario_counts": {
+          "SEB": 1,
+          "DEBx2P": 3,
+          "PEBx2P": 5,
+          "EBx2P": 1
+        }
+      },
+      "A": {
+        "n_runs": 5,
+        "n_bins": 140,
+        "binned_tdepth_ppm": 24077.0,
+        "binned_ferr_ppm": 167.1,
+        "target_flux_ratio": 0.8552,
+        "FPP_mean": 1.0,
+        "FPP_median": 1.0,
+        "FPP_std": 0.0,
+        "FPP_min": 1.0,
+        "FPP_max": 1.0,
+        "NFPP_mean": 0.0,
+        "NFPP_median": 0.0,
+        "NFPP_max": 0.0,
+        "top_scenario_counts": {
+          "SEBx2P": 1,
+          "PEBx2P": 3,
+          "DEBx2P": 1
+        }
+      }
+    },
+    "pass_bar_FPP_lt_05": false,
+    "pass_bar_NFPP_lt_1e3": true,
+    "triceratops_verdict": "KILLED"
+  },
+  "309658221": {
+    "tic_id": 309658221,
+    "rank": 3,
+    "sector": 1,
+    "author": "SPOC",
+    "exptime_s": 120.0,
+    "period_d": 3.795563,
+    "t0_btjd": 1331.028453,
+    "tic_defaults": {
+      "mass": 1.458,
+      "rad": 1.62012,
+      "Teff": 6813.0,
+      "plx": null
+    },
+    "dr4_overrides": {
+      "mass": 1.9965,
+      "rad": 3.9489,
+      "Teff": 6743.8438,
+      "plx": 2.059222114824996,
+      "logg": 3.5416
+    },
+    "total_runs": 15,
+    "FPP_all_mean": 1.0,
+    "FPP_all_median": 1.0,
+    "FPP_all_min": 1.0,
+    "FPP_all_max": 1.0,
+    "NFPP_all_median": 0.0,
+    "NFPP_all_max": 0.0,
+    "dominant_scenario_counts": {
+      "SEBx2P": 12,
+      "SEB": 1,
+      "BEBx2P": 2
+    },
+    "configs": {
+      "C": {
+        "n_runs": 10,
+        "n_bins": 140,
+        "binned_tdepth_ppm": 16984.6,
+        "binned_ferr_ppm": 542.5,
+        "target_flux_ratio": 0.9865,
+        "FPP_mean": 1.0,
+        "FPP_median": 1.0,
+        "FPP_std": 0.0,
+        "FPP_min": 1.0,
+        "FPP_max": 1.0,
+        "NFPP_mean": 0.0,
+        "NFPP_median": 0.0,
+        "NFPP_max": 0.0,
+        "top_scenario_counts": {
+          "SEBx2P": 9,
+          "SEB": 1
+        }
+      },
+      "A": {
+        "n_runs": 5,
+        "n_bins": 140,
+        "binned_tdepth_ppm": 25533.3,
+        "binned_ferr_ppm": 426.8,
+        "target_flux_ratio": 0.9865,
+        "FPP_mean": 1.0,
+        "FPP_median": 1.0,
+        "FPP_std": 0.0,
+        "FPP_min": 1.0,
+        "FPP_max": 1.0,
+        "NFPP_mean": 0.0,
+        "NFPP_median": 0.0,
+        "NFPP_max": 0.0,
+        "top_scenario_counts": {
+          "SEBx2P": 3,
+          "BEBx2P": 2
+        }
+      }
+    },
+    "pass_bar_FPP_lt_05": false,
+    "pass_bar_NFPP_lt_1e3": true,
+    "triceratops_verdict": "KILLED"
+  }
+}

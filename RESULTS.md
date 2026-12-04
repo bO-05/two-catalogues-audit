@@ -238,9 +238,16 @@ Both audits evaluate the same empirical principle across two domains: a catalogu
 | 36 | 308991822 | 1 | 8.222370 | 0.960 | 4.96 | 2933.1 | 28.7 | 1.278 | 0.990 | 1.19 | **137.496** | NSS |  |
 | 37 | 150300654 | 11 | 5.451409 | 0.960 | 7.33 | 5988.3 | 37.0 | 2.318 | 1.307 | masked | **439.193** | NSS | RUWE_masked |
 
-### 6.2 Step 2 — TRICERATOPS Kill-Gate on Top 3 Candidates
+### 6.2 Step 2 — TRICERATOPS 1.1.0 Kill-Gate on Top 3 Candidates (`sky-deeper-dig/step2_triceratops_runs.csv`, `step2_triceratops_summary.json`, 2026-12-04)
 
-*In progress.*
+- **Protocol (verbatim from `dec4-killgate-results.md`):** TRICERATOPS `1.1.0`, Gaia DR4 stellar overrides (`mass`, `rad`, `Teff`, `plx`), `QUALITY == 0` PDCSAP light curves fetched from MAST, phase-folded and binned over `±0.35 d` in `0.005 d` bins (`140` bins), `N = 100,000` draws/run in serial mode across two independent input constructions: **Config C** (0.7 d Savitzky–Golay flattened, no sigma-clip, median-binned, 10 runs/target) and **Config A** (unflattened PDCSAP, mean-binned, 5 runs/target) = **15 runs/target (45 runs total)**. Fixed pass bar: **`FPP < 0.5` AND `NFPP < 1e-3`**. Live NASA Exoplanet Archive TAP (`ps` & `toi`) confirmed **0 catalogue hits** for all three targets (positive controls PASS).
+- **Result: 0 / 3 survive — ALL THREE KILLED (`FPP = 1.000000` in 45/45 runs).** Every target also shows unbiased re-measured binned depths `2.7×`–`6.0×` deeper than the pipeline's biased-low pack depths.
+
+| Rank | TIC ID | Light Curve | DR4 Overrides (M*, R*, Teff, plx) | Pack Depth (ppm, biased low) | Binned Depth Cfg C / A (ppm) | Target Flux Ratio | Runs (C + A) | FPP (mean / min / max) | NFPP (med / max) | Dominant Scenarios (count / 15) | Gate Verdict |
+|---:|---:|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| 1 | `438467637` | TESS-SPOC S62 (200 s) | 2.456 M☉, 1.930 R☉, 12,830 K, 1.507 mas | 8,764 | 23,709 / 24,077 | 0.8552 | 15 (10 + 5) | **1.0000 / 1.0000 / 1.0000** | 0.0 / 0.0 | `PEBx2P` (8), `DEBx2P` (4), `EBx2P` (1), `SEBx2P` (1), `SEB` (1) | **KILLED** |
+| 2 | `279569707` | SPOC S2 (120 s) | 1.902 M☉, 2.338 R☉, 7,675 K, 2.538 mas | 8,418 | 45,193 / 50,036 | 0.9327 | 15 (10 + 5) | **1.0000 / 1.0000 / 1.0000** | 0.0 / 0.0 | `SEBx2P` (10), `PEBx2P` (2), `EBx2P` (2), `DEBx2P` (1) | **KILLED** |
+| 3 | `309658221` | SPOC S1 (120 s) | 1.997 M☉, 3.949 R☉, 6,744 K, 2.059 mas | 9,062 | 16,985 / 25,533 | 0.9865 | 15 (10 + 5) | **1.0000 / 1.0000 / 1.0000** | 0.0 / 0.0 | `SEBx2P` (12), `BEBx2P` (2), `SEB` (1) | **KILLED** |
 
 ### 6.3 Step 3 — Odd/Even, 2×P Fold, Secondary Eclipse & Final Per-Target Verdicts
 
